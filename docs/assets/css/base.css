@@ -124,7 +124,26 @@ img {
 /* ---------------------------------------------------------------------
    4. Enlace para saltar al contenido y foco visible
    --------------------------------------------------------------------- */
+body > a[href="#contenido"] {
+  position: absolute;
+  top: var(--e1);
+  left: var(--e1);
+  z-index: 10;
+  padding: var(--e1) var(--e2);
+  background-color: var(--superficie);
+  color: var(--primario);
+  border-radius: var(--radio);
+  transform: translateY(-200%);
+}
 
+body > a[href="#contenido"]:focus {
+  transform: translateY(0);
+}
+
+:focus-visible {
+  outline: 3px solid var(--primario);
+  outline-offset: 2px;
+}
 
 /* ---------------------------------------------------------------------
    5. Cabecera
