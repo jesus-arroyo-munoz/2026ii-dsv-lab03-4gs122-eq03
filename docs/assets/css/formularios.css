@@ -1,36 +1,114 @@
 /* =====================================================================
    formularios.css — Laboratorio 3 · Biblioteca Universitaria (integrante C)
-   El formulario de prestamo.html. Mobile First: en el teléfono cada
-   etiqueta va encima de su campo; desde 48em, en dos columnas con Grid.
+   La solicitud de préstamo (prestamo.html). Mobile First: lo que está
+   fuera de @media es el diseño del teléfono.
 
-   1. Grupos de campos (fieldset y legend)
-   2. Campos de texto, fecha y área de texto
-   3. Dos columnas desde 48em
-   4. Grupo de ejemplares: botones de opción y e.1 deshabilitado
-   5. Casillas de las condiciones
-   6. Estados: inválido tras interactuar
+   1. Grupos
+   2. Campos
+   3. Dos columnas
+   4. Ejemplares
+   5. Casillas
+   6. Estados
    7. Botones
    ===================================================================== */
 
 /* ---------------------------------------------------------------------
-   1. Grupos de campos
-      Cada fieldset es una tarjeta y una cuadrícula de una columna; gap
-      separa los controles sin márgenes en cada uno.
+   1. Grupos: cada fieldset es una tarjeta con una columna de campos
    --------------------------------------------------------------------- */
+fieldset {
+  display: grid;
+  gap: var(--e2);
+  min-width: 0;
+  margin: 0 0 var(--e3);
+  padding: var(--e3);
+  background-color: var(--superficie);
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+}
 
+fieldset p {
+  margin: 0;
+}
+
+legend {
+  padding-inline: var(--e1);
+  font-family: var(--fuente-titulo);
+  font-weight: 700;
+  font-size: 1.15rem;
+}
+
+form p[id^="ayuda"] {
+  color: var(--texto-suave);
+  font-size: 0.9rem;
+}
 
 /* ---------------------------------------------------------------------
-   2. Campos de texto, fecha y área de texto
+   2. Campos: ancho completo con máximo, 44 px de alto y borde de 3:1
    --------------------------------------------------------------------- */
+form br {
+  display: none;
+}
 
+label {
+  display: block;
+  margin-bottom: var(--e1);
+  font-weight: 700;
+}
+
+input:not([type="radio"]):not([type="checkbox"]),
+textarea {
+  width: 100%;
+  max-width: 40rem;
+  min-height: 44px;
+  padding: var(--e1) var(--e2);
+  font: inherit;
+  color: var(--tinta);
+  background-color: var(--superficie);
+  border: 1px solid var(--borde-campo);
+  border-radius: var(--radio);
+}
+
+textarea {
+  resize: vertical;
+}
 
 /* ---------------------------------------------------------------------
    3. Dos columnas desde 48em
-      Etiquetas en la primera columna; campos y ayudas en la segunda.
-      El grupo de ejemplares y las casillas ocupan la fila completa.
+      Los <p> que envuelven etiqueta + campo (los que llevan <br>) se
+      vuelven "transparentes" con display: contents: la etiqueta y el
+      campo pasan a ser hijos directos de la cuadrícula del fieldset.
    --------------------------------------------------------------------- */
+@media (width >= 48em) {
+  form > fieldset {
+    grid-template-columns: 13rem minmax(0, 1fr);
+    column-gap: var(--e3);
+    align-items: start;
+  }
 
+  form > fieldset > p:has(> br) {
+    display: contents;
+  }
 
+  form > fieldset > p:has(> br) > label {
+    grid-column: 1;
+    margin-bottom: 0;
+    padding-top: 0.6rem; /* alinea con el texto del campo de 44 px */
+  }
+
+  form > fieldset > p:has(> br) > :is(input, textarea) {
+    grid-column: 2;
+  }
+
+  form p[id^="ayuda"] {
+    grid-column: 2;
+  }
+
+  /* El grupo de ejemplares y las casillas, a todo el ancho */
+  form > fieldset > fieldset,
+  form > fieldset > p:has(> input[type="checkbox"]) {
+    grid-column: 1 / -1;
+  }
+}
 /* ---------------------------------------------------------------------
    4. Grupo de ejemplares
       Grid de dos columnas (botón | etiqueta): en el teléfono, un
