@@ -1,5 +1,5 @@
 /* =====================================================================
-   formularios.css — Laboratorio 3 · Biblioteca Universitaria (integrante C)
+   formularios.css — Laboratorio 3 · Biblioteca Universitaria (integrante C - Isaac Barba)
    La solicitud de préstamo (prestamo.html). Mobile First: lo que está
    fuera de @media es el diseño del teléfono.
 
@@ -191,6 +191,7 @@ input[type="checkbox"]:user-invalid {
   outline: 2px solid var(--error);
   outline-offset: 2px;
 }
+
 
 /* ---------------------------------------------------------------------
    7. Botones: enviar relleno, borrar solo con borde, 44 px de alto
