@@ -109,21 +109,74 @@ textarea {
     grid-column: 1 / -1;
   }
 }
-/* ---------------------------------------------------------------------
-   4. Grupo de ejemplares
-      Grid de dos columnas (botón | etiqueta): en el teléfono, un
-      ejemplar por línea; desde 48em, los tres en fila. Así el botón
-      nunca se separa de su etiqueta. accent-color da el color del sitio
-      sin redibujar los controles. El e.1 deshabilitado se ve tachado y
-      su explicación (aria-describedby) sigue a la vista.
-   --------------------------------------------------------------------- */
 
 
 /* ---------------------------------------------------------------------
-   5. Casillas de las condiciones
-      La casilla y su etiqueta, lado a lado aunque el texto ocupe varias
-      líneas.
+   4. Ejemplares: cada botón de opción junto a su etiqueta
+      Teléfono: uno por línea. Desde 48em: los tres en fila.
    --------------------------------------------------------------------- */
+form fieldset fieldset {
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: var(--e1) var(--e1);
+  background-color: transparent;
+  margin: 0;
+}
+
+input[type="radio"] {
+  width: 1.5rem;
+  height: 1.5rem;
+  margin: 0;
+  accent-color: var(--primario);
+}
+
+fieldset fieldset label {
+  margin: 0;
+}
+
+input:disabled + label {
+  color: var(--texto-suave);
+  text-decoration: line-through;
+}
+
+/* Más específica que form p[id^="ayuda"]: esta ayuda va a todo el ancho */
+form > fieldset > fieldset p[id^="ayuda"] {
+  grid-column: 1 / -1;
+}
+
+@media (width >= 48em) {
+  form fieldset fieldset {
+    grid-template-columns: repeat(3, auto auto);
+    justify-content: start;
+  }
+
+  fieldset fieldset label {
+    margin-right: var(--e2);
+  }
+}
+
+/* ---------------------------------------------------------------------
+   5. Casillas: casilla y etiqueta lado a lado, aunque el texto sea largo
+   --------------------------------------------------------------------- */
+form > fieldset > p:has(> input[type="checkbox"]) {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--e1);
+}
+
+input[type="checkbox"] {
+  flex-shrink: 0; /* la casilla no se encoge junto a un texto largo */
+  width: 1.5rem;
+  height: 1.5rem;
+  margin: 0;
+  accent-color: var(--primario);
+}
+
+form > fieldset > p:has(> input[type="checkbox"]) > label {
+  margin: 0;
+  font-weight: 400;
+}
+
 
 
 /* ---------------------------------------------------------------------
