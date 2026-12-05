@@ -178,16 +178,46 @@ form > fieldset > p:has(> input[type="checkbox"]) > label {
 }
 
 
+/* ---------------------------------------------------------------------
+   6. Estados: se marcan solo después de que el usuario interactúa
+   --------------------------------------------------------------------- */
+input:user-invalid,
+textarea:user-invalid {
+  border: 2px solid var(--error);
+  background-color: var(--error-fondo);
+}
+
+input[type="checkbox"]:user-invalid {
+  outline: 2px solid var(--error);
+  outline-offset: 2px;
+}
 
 /* ---------------------------------------------------------------------
-   6. Estados
-      :user-invalid solo se activa después de que el usuario toca el
-      campo o intenta enviar: no marca en rojo un formulario recién
-      abierto. El borde más grueso no depende solo del color.
+   7. Botones: enviar relleno, borrar solo con borde, 44 px de alto
    --------------------------------------------------------------------- */
+form > p:has(> button) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--e2);
+}
 
+button {
+  min-height: 44px;
+  padding: var(--e1) var(--e3);
+  font: inherit;
+  font-weight: 700;
+  border-radius: var(--radio);
+  cursor: pointer;
+}
 
-/* ---------------------------------------------------------------------
-   7. Botones
-   --------------------------------------------------------------------- */
+button[type="submit"] {
+  background-color: var(--primario);
+  color: var(--sobre-primario);
+  border: 2px solid var(--primario);
+}
 
+button[type="reset"] {
+  background-color: transparent;
+  color: var(--primario);
+  border: 2px solid var(--primario);
+}
